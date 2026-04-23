@@ -1,70 +1,236 @@
-# Getting Started with Create React App
+# 🚀 AI Local Agent System (Experimental)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Sistema experimental de inteligência artificial rodando localmente, combinando **Electron + React + Python (FastAPI)** com suporte a **LLMs offline** e execução de ferramentas (agents).
 
-## Available Scripts
+A proposta é simular um ambiente semelhante ao ChatGPT, porém com **controle total local**, incluindo execução de comandos, leitura de arquivos e integração com o sistema.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🧠 Sobre o Projeto
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Este projeto explora a construção de um **Agent AI local**, capaz de:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+* Conversar em linguagem natural
+* Executar comandos no sistema
+* Ler e interpretar arquivos do workspace
+* Retornar respostas em streaming (tempo real)
+* Integrar com modelos locais via LM Studio
 
-### `npm test`
+⚠️ **Status:** Experimental
+Focado em testes de arquitetura, performance e UX.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## 🏗️ Arquitetura
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+Frontend (Electron + React)
+        ↓
+Streaming API (Fetch)
+        ↓
+Backend (FastAPI - Python)
+        ↓
+Agent Engine
+        ↓
+LLM Local (LM Studio / Gemma / etc)
+        ↓
+Ferramentas (Terminal, Files, etc)
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## ⚙️ Tecnologias
 
-### `npm run eject`
+### Frontend
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+* React
+* Zustand (state management)
+* Electron (desktop app)
+* Streaming UI (chat em tempo real)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Backend
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+* FastAPI
+* Python
+* StreamingResponse (chunked responses)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### IA
 
-## Learn More
+* LM Studio
+* Modelos locais (ex: Gemma, Mistral, etc)
+* Sistema de Agents
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🔥 Funcionalidades
 
-### Code Splitting
+### 💬 Chat com Streaming
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+* Respostas em tempo real
+* Renderização incremental
 
-### Analyzing the Bundle Size
+### 🧩 Agents (Ferramentas)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+* Execução de comandos (terminal)
+* Leitura de arquivos
+* Respostas estruturadas
 
-### Making a Progressive Web App
+### 📁 Workspace Awareness
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+* IA consegue acessar arquivos do projeto
 
-### Advanced Configuration
+### ⛔ Cancelamento (Stop)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+* Interrompe geração em tempo real
 
-### Deployment
+### 📊 Métricas
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+* Tokens gerados
+* Tempo de resposta (ms)
 
-### `npm run build` fails to minify
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 🧪 Tipos de Resposta Suportados
+
+* Texto simples
+* Código (com syntax highlight)
+* Terminal output
+* Tabelas (Markdown)
+* JSON estruturado
+
+---
+
+## 📦 Instalação
+
+### 1. Clone o projeto
+
+```bash
+git clone https://github.com/seu-repo/ai-agent-system.git
+cd ai-agent-system
+```
+
+---
+
+### 2. Backend (Python)
+
+```bash
+cd backend
+pip install -r requirements.txt
+
+uvicorn main:app --reload
+```
+
+Servidor rodando em:
+
+```
+http://127.0.0.1:8000
+```
+
+---
+
+### 3. Frontend (Electron + React)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+## 🔌 Integração com LLM
+
+Certifique-se de ter um modelo rodando via:
+
+* LM Studio
+* Ollama (opcional)
+
+Configurar endpoint no backend:
+
+```python
+LLM_URL = "http://localhost:1234/v1/chat/completions"
+```
+
+---
+
+## 🧠 Como Funciona o Agent
+
+1. Usuário envia mensagem
+2. Backend analisa intenção
+3. Decide:
+
+   * Responder direto
+   * Executar ferramenta
+4. Retorna stream com eventos:
+
+```json
+{ "type": "start", "mode": "tool" }
+{ "type": "chunk", "data": "..." }
+{ "type": "terminal", "output": "..." }
+{ "type": "done" }
+```
+
+---
+
+## 🎨 UI Features
+
+* Chat estilo ChatGPT
+* Renderização de código
+* Terminal visual
+* Indicador "Pensando..."
+* Stop generation
+* Metadados (tokens + tempo)
+
+---
+
+## ⚠️ Limitações
+
+* Sistema ainda instável
+* Agents podem executar comandos perigosos
+* Sem sandbox completo (cuidado)
+* Dependente de LLM local
+
+---
+
+## 🔐 Segurança
+
+⚠️ **IMPORTANTE:**
+
+Este projeto pode executar comandos no sistema.
+
+**NÃO utilize em ambiente crítico.**
+
+Recomendações:
+
+* Rodar em ambiente isolado
+* Revisar comandos antes de executar
+* Adicionar sandbox futuramente
+
+---
+
+## 🛠️ Roadmap
+
+* [ ] Sistema de plugins de agents
+* [ ] Memória persistente
+* [ ] Melhor parsing de respostas
+* [ ] UI mais avançada
+* [ ] Multi-agent orchestration
+* [ ] Logs detalhados
+* [ ] Sistema de permissões
+
+---
+
+## 📄 Licença
+
+MIT
+
+---
+
+## 💡 Objetivo do Projeto
+
+Explorar o futuro de:
+
+* Agents autônomos
+* IA local
+* Automação inteligente
+* Sistemas híbridos humano + máquina
