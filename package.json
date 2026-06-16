@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "concurrently": "^8.2.2",
-    "electron": "^30.0.0",
+    "electron": "^39.8.5",
     "wait-on": "^9.0.5"
   },
   "dependencies": {
